@@ -1,0 +1,7 @@
+{
+    "files.excluide" : {
+        "**/*.pyc":{"when":"$(basename).py"},
+        "**/__pyche__":"true",
+        "**/*.pytest_cache":true,
+    }
+}
