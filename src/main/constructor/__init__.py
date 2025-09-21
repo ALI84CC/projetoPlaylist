@@ -1,0 +1,1 @@
+# relação da registro de música com a controller 
