@@ -1,0 +1,1 @@
+# criada para o gerenciamento de interação dos usuario
