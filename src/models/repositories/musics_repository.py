@@ -11,6 +11,8 @@ class __MusicsRepository:
         for music in music_title:
             if music.title == music_title:
                 return music
+        return None
+    
     def get_all_songs(self) -> list:
         return self.__music_list
 # Singleton - Design Pattern

@@ -1,3 +1,6 @@
+from src.models.entities.music import Music
+from src.models.repositories.musics_repository import music_repository
+
 class SongRegisterController:
     def insert(self,new_song_informations: dict)-> dict:
         try:
@@ -16,12 +19,25 @@ class SongRegisterController:
         year = int(new_song_informations['year'])
         if year>= 2026:
             raise Exception("Ano de música Inválido")
+        
     def __verify_if_song_already_registered(self,new_song_informations: dict)-> None:
         # interaçao com a model
-        pass
+        new_song_title = new_song_informations['title']
+        search_reponse = music_repository.find_music(new_song_title)
+        if search_reponse is not None:
+            raise Exception("Música já cadastrada")
+        
     def __insert_song( self,new_song_informations: dict) -> None:
-        # interaçao com a model
-        pass
+        new_music = Music(
+            title = new_song_informations["title"],
+            artist = new_song_informations["artist"],
+            year = int( new_song_informations["year"])
+        )
+
+        music_repository.insert_music(new_music)
+        # interaçao com a mode
+    
+
     def __format_response(self,new_song_informations: dict) -> dict:
         return{
             "success":True,
