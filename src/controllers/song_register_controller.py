@@ -1,11 +1,11 @@
 class SongRegisterController:
     def insert(self,new_song_informations: dict)-> dict:
         try:
-            self.__verify_songs_infos()
-            self.__verify_if_song_already_registered()
-            self.__insert_song()
-            return self.__format_response()
-            # cria-se um tratamento de excessão para trazer para o usuario o que está acontecendo 
+            self.__verify_songs_infos(new_song_informations)
+            self.__verify_if_song_already_registered(new_song_informations)
+            self.__insert_song(new_song_informations)
+            return self.__format_response(new_song_informations)
+            # cria-se um tratamento de excessão para trazenew_song_informationsr para o usuario o que está acontecendo 
         except Exception as exception:
            return  self.__format_error_response(exception)
           
@@ -24,7 +24,7 @@ class SongRegisterController:
         pass
     def __format_response(self,new_song_informations: dict) -> dict:
         return{
-            "succes":True,
+            "success":True,
             "count": 1,
             "attributes":{
               "title": new_song_informations["title"]  
